@@ -7,11 +7,11 @@
 
 
 .introduction-attractions {
-  padding: 50px;
+  padding: var(--space-lg);
   text-align: center;
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: var(--space-sm);
 }
 
 .introduction-attractions h1 {
@@ -28,10 +28,10 @@
 }
 
 .attractions {
-  padding: 30px 50px 60px;
+  padding: var(--space-md) var(--space-lg) 60px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: var(--space-md);
 }
 
 .attractions h2 {
@@ -74,7 +74,7 @@
 }
 
 .card-description {
-  padding: 25px;
+  padding: var(--space-sm);
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -93,20 +93,32 @@
   font-size: 16px;
 }
 
-@media (max-width: 900px) {
+/* Abaixo de 1200px a grade fica em duas colunas. */
+@media (max-width: 1199px) {
   .attractions {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 600px) {
+/* Tablet */
+@media (max-width: 768px) {
+  .introduction-attractions {
+    padding: var(--space-lg) var(--space-sm);
+  }
+
+  .attractions {
+    padding: var(--space-sm);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
   .attractions {
     grid-template-columns: 1fr;
-    padding: 25px;
   }
 
   .introduction-attractions {
-    padding: 30px 25px;
+    padding: var(--space-md) 16px;
   }
 
   .introduction-attractions h1 {
@@ -117,16 +129,8 @@
     font-size: 26px;
   }
 
-  header {
-    height: auto;
-    padding: 20px;
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  header nav ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
+  .introduction-attractions p,
+  .card-description p {
+    text-align: left;
   }
 }

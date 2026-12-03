@@ -9,31 +9,30 @@
       href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/style.css" />
-    <link rel="stylesheet" href="/css/pontos.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/pontos.css" />
     <title>Pontos Turísticos - Descubra Tóquio</title>
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header>
-      <a href="/html/index.html">
-        <h1 class="logo">Descubra Tokyo</h1>
-      </a>
+      <a class="logo" href="index.html">Descubra Tokyo</a>
       <nav>
         <ul>
-          <li><a href="/html/index.html">Início</a></li>
-          <li><a href="/html/pontos.html">Pontos Turísticos</a></li>
-          <li><a href="/html/gastronomia.html">Gastronomia</a></li>
-          <li><a href="/html/contato.html">Entre em Contato</a></li>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="pontos.html" aria-current="page">Pontos Turísticos</a></li>
+          <li><a href="gastronomia.html">Gastronomia</a></li>
+          <li><a href="contato.html">Entre em Contato</a></li>
         </ul>
       </nav>
     </header>
 
-    <div class="banner">
-      <img src="/images/banner-attractions.jpg" alt="Templo Sensõ-ji" />
-    </div>
+    <main id="conteudo" tabindex="-1">
+      <section class="banner" aria-label="Destaque dos pontos turísticos">
+        <img src="../images/banner-attractions.jpg" alt="Templo Sensõ-ji" />
+      </section>
 
-    <main>
-      <div class="introduction-attractions">
+      <section class="introduction-attractions">
         <h1>Pontos Turísticos de Tokyo</h1>
         <p>
           Prepare-se para se apaixonar pelos contrastes de Tóquio, onde templos
@@ -41,14 +40,14 @@
           vibrantes e mirantes futuristas que revelam a grandiosidade desta
           metrópole inesquecível.
         </p>
-      </div>
+      </section>
 
-      <div class="attractions">
+      <section class="attractions">
         <h2>Nossas Recomendações</h2>
 
-        <div class="card-attraction">
+        <article class="card-attraction">
           <div class="card-image">
-            <img src="/images/templo-sanjo.jpg" alt="Templo Sensō-ji" />
+            <img src="../images/templo-sanjo.jpg" alt="Templo Sensō-ji" />
           </div>
           <div class="card-description">
             <h3>Templo Sensō-ji</h3>
@@ -58,12 +57,12 @@
               Asakusa.
             </p>
           </div>
-        </div>
+        </article>
 
-        <div class="card-attraction">
+        <article class="card-attraction">
           <div class="card-image">
             <img
-              src="/images/cruzamento-shibuya.jpg"
+              src="../images/cruzamento-shibuya.jpg"
               alt="Cruzamento de Shibuya"
             />
           </div>
@@ -74,11 +73,11 @@
               encontro definitivo e o verdadeiro coração moderno da metrópole.
             </p>
           </div>
-        </div>
+        </article>
 
-        <div class="card-attraction">
+        <article class="card-attraction">
           <div class="card-image">
-            <img src="/images/tokyo-skytree.jpg" alt="Tokyo Skytree" />
+            <img src="../images/tokyo-skytree.jpg" alt="Tokyo Skytree" />
           </div>
           <div class="card-description">
             <h3>Tokyo Skytree</h3>
@@ -87,8 +86,8 @@
               espetaculares com vistas panorâmicas de toda a cidade.
             </p>
           </div>
-        </div>
-      </div>
+        </article>
+      </section>
     </main>
 
     <footer>

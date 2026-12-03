@@ -1,23 +1,67 @@
+/*
+  Abordagem desktop-first. O layout nasceu largo: faixas lado a lado na
+  home e grade de três colunas em Pontos e Gastronomia. A base vale para
+  desktop (1200px ou mais). Abaixo disso, max-width ajusta a grade; em
+  768px o tablet empilha as faixas; em 480px o mobile reduz tipo e
+  espaçamento.
+*/
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-
-  list-style: none;
-  text-decoration: none;
-
-  outline: 0;
-
   font-family: "Jost", sans-serif;
 }
 
 :root {
   --primary-color: #b5002c;
   --white: #ffffff;
+  --text-color: #1a1a1a;
+  --focus-color: #1a1a1a;
+  --space-sm: 25px;
+  --space-md: 30px;
+  --space-lg: 50px;
+}
+
+img {
+  max-width: 100%;
 }
 
 body {
   height: calc(100vh - 80px);
+  background-color: var(--white);
+  color: var(--text-color);
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 10;
+  padding: 12px 16px;
+  background-color: var(--white);
+  color: var(--primary-color);
+  font-weight: 700;
+  text-decoration: underline;
+  border-radius: 8px;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+#conteudo:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+header a:focus-visible {
+  outline-color: var(--white);
 }
 
 header {
@@ -31,45 +75,64 @@ header {
 
 header a {
   color: var(--white);
+  text-decoration: none;
+}
+
+header .logo {
+  font-size: 2em;
+  font-weight: 700;
 }
 
 header nav ul {
   display: flex;
-  gap: 25px;
+  gap: var(--space-sm);
+  list-style: none;
 }
 
 header nav ul li a {
   color: var(--white);
 }
 
-header nav ul li a:hover {
+header nav ul li a:hover,
+header nav ul li a[aria-current="page"] {
   border-bottom: 1px solid var(--white);
 }
 
+main a {
+  color: var(--primary-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .banner img {
+  display: block;
   height: 300px;
   width: 100%;
+  object-fit: cover;
 }
 
 .what-to-visit,
 .reason,
 .about {
-  padding: 50px;
+  padding: var(--space-lg);
   display: flex;
-  gap: 50px;
+  align-items: center;
+  gap: var(--space-lg);
 }
 
 .what-to-visit .text-block,
 .reason .text-block,
 .about .text-block {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 50px;
+  gap: var(--space-lg);
+  min-width: 0;
 }
 
 .what-to-visit .text-block h2,
 .reason .text-block h2,
-.about .text-block h2 {
+.about .text-block h1 {
   font-size: 32px;
   border-bottom: 2px solid var(--primary-color);
 }
@@ -81,22 +144,19 @@ header nav ul li a:hover {
 }
 
 .what-to-visit img,
-.about img {
-  height: 300px;
-  width: 600px;
-  border: 10px solid var(--primary-color);
-  border-radius: 20px;
-}
-
+.about img,
 .reason img {
+  width: min(600px, 46%);
+  min-width: 0;
   height: 300px;
-  width: 1200px;
+  object-fit: cover;
+  flex-shrink: 1;
   border: 10px solid var(--primary-color);
   border-radius: 20px;
 }
 
 footer {
-  padding: 0 0 0 50px;
+  padding: 0 0 0 var(--space-lg);
   height: 80px;
   display: flex;
   align-items: center;
@@ -105,6 +165,17 @@ footer {
 }
 
 
+/* Entre o tablet e o desktop, as faixas da home ficam mais justas. */
+@media (max-width: 1199px) {
+  .what-to-visit,
+  .reason,
+  .about {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+}
+
+/* Tablet */
 @media (max-width: 768px) {
 
   body {
@@ -114,7 +185,7 @@ footer {
 
   header {
     height: auto;
-    padding: 20px 15px;
+    padding: var(--space-sm) 15px;
     flex-direction: column;
     gap: 15px;
     text-align: center;
@@ -138,9 +209,9 @@ footer {
   .about,
   .reason,
   .what-to-visit {
-    padding: 25px 20px;
+    padding: var(--space-sm) 20px;
     flex-direction: column;
-    gap: 25px;
+    gap: var(--space-sm);
   }
 
   .about .text-block,
@@ -150,7 +221,7 @@ footer {
     gap: 20px;
   }
 
-  .about .text-block h2,
+  .about .text-block h1,
   .reason .text-block h2,
   .what-to-visit .text-block h2 {
     font-size: 26px;
@@ -177,5 +248,53 @@ footer {
     padding: 20px;
     justify-content: center;
     text-align: center;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  header {
+    padding: 16px 12px;
+  }
+
+  header .logo {
+    font-size: 22px;
+  }
+
+  header nav ul {
+    gap: 10px;
+  }
+
+  header nav ul li a {
+    font-size: 13px;
+  }
+
+  .about,
+  .reason,
+  .what-to-visit {
+    padding: 16px 12px;
+  }
+
+  .about .text-block h1,
+  .reason .text-block h2,
+  .what-to-visit .text-block h2 {
+    font-size: 22px;
+  }
+
+  .about .text-block p,
+  .reason .text-block p,
+  .what-to-visit .text-block p {
+    text-align: left;
+  }
+
+  .about img,
+  .reason img,
+  .what-to-visit img,
+  .banner img {
+    height: 180px;
+  }
+
+  footer {
+    padding: 16px;
   }
 }

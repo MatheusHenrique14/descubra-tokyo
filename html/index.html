@@ -9,27 +9,26 @@
       href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="../css/style.css" />
     <title>Descubra Tóquio</title>
   </head>
   <body>
+    <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header>
-      <a href="/html/index.html">
-        <h1 class="logo">Descubra Tokyo</h1>
-      </a>
+      <a class="logo" href="index.html">Descubra Tokyo</a>
       <nav>
         <ul>
-          <li><a href="/html/index.html">Início</a></li>
-          <li><a href="/html/pontos.html">Pontos Turísticos</a></li>
-          <li><a href="/html/gastronomia.html">Gastronomia</a></li>
-          <li><a href="/html/contato.html">Entre em Contato</a></li>
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li><a href="pontos.html">Pontos Turísticos</a></li>
+          <li><a href="gastronomia.html">Gastronomia</a></li>
+          <li><a href="contato.html">Entre em Contato</a></li>
         </ul>
       </nav>
     </header>
-    <main>
-      <div class="about">
+    <main id="conteudo" tabindex="-1">
+      <section class="about">
         <div class="text-block">
-          <h2>Sobre Tokyo</h2>
+          <h1>Sobre Tokyo</h1>
           <p>
             Tóquio é uma metrópole fascinante e eletrizante onde o futuro e a
             tradição coexistem em perfeita harmonia, revelando desde
@@ -41,11 +40,11 @@
             visitante pela riqueza cultural e modernidade incomparável.
           </p>
         </div>
-        <img src="/images/templo-sanjo.jpg" alt="Tokyo" />
-      </div>
+        <img src="../images/templo-sanjo.jpg" alt="Templo Sensō-ji" />
+      </section>
 
-      <div class="reason">
-        <img src="/images/tokyo-skytree.jpg" alt="Tokyo Skytree" />
+      <section class="reason">
+        <img src="../images/tokyo-skytree.jpg" alt="Tokyo Skytree" />
         <div class="text-block">
           <h2>Por que visitar Tokyo?</h2>
           <p>
@@ -58,21 +57,21 @@
             elogiadas do planeta.
           </p>
         </div>
-      </div>
+      </section>
 
-      <div class="what-to-visit">
+      <section class="what-to-visit">
         <div class="text-block">
           <h2>O que visitar em Tokyo?</h2>
           <p>
             Tóquio está repleta de lugares incríveis para todos os gostos, e
             você pode conferir todos eles acessando nossa página com os
             principais
-            <a href="/html/pontos.html">pontos turísticos</a>
+            <a href="pontos.html">pontos turísticos</a>
             da cidade.
           </p>
         </div>
-        <img src="/images/cruzamento-shibuya.jpg" alt="Cruzamento Shibuya" />
-      </div>
+        <img src="../images/cruzamento-shibuya.jpg" alt="Cruzamento Shibuya" />
+      </section>
     </main>
 
     <footer>
